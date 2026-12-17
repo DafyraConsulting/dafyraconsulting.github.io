@@ -12,3 +12,37 @@
 .hero-art{height:420px}.brand-art-panel{position:relative;z-index:1;width:min(390px,90%);min-height:310px;background:rgba(255,255,255,.94);border:1px solid #e8edf6;border-radius:22px;box-shadow:0 25px 70px rgba(37,71,145,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px}.brand-art-panel img{width:175px;height:175px;object-fit:contain}.art-rule{width:78%;height:3px;border-radius:4px;background:linear-gradient(90deg,#7b20d7,#174fdd,#13baca);margin:8px 0 18px}.brand-art-panel p{text-align:center;font:700 20px/1.3 Manrope,Arial,sans-serif;color:#101b49;margin:0 0 15px}.brand-art-panel>span{font-size:8px;letter-spacing:2px;color:#65718c}
 .hero-bottom{border-color:#e7edf5;color:#586987}.services{background:#f5f8fd}.service-card{border-color:#e7edf5}.service-icon{background:#edf5ff;color:#315bd1}.employer-panel{background:linear-gradient(135deg,#14265d,#2458a9)}.candidate-panel{background:linear-gradient(135deg,#effaff,#f5f0ff)}.contact-section{background:linear-gradient(110deg,#14265d,#263f91 55%,#5127a9)}.footer{background:#101b49}.footer-brand .brand-name strong,.footer-brand .brand-name span{color:#fff}
 @media(max-width:640px){.brand-logo{width:42px;height:42px}.brand-name strong{font-size:19px}.brand-name span{font-size:14px}.hero{padding-top:55px}.hero-art{height:330px;transform:scale(.9);margin:0 auto;width:100%}.brand-art-panel{min-height:270px}.brand-art-panel img{width:140px;height:140px}}
+
+/* Dafyra brand-led visual system */
+.site-header{height:86px;background:#fff;border-bottom:1px solid #edf0f5}
+.brand{display:flex!important;align-items:center!important;gap:13px!important;text-decoration:none}
+.brand-logo{display:block!important;width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;flex:0 0 52px!important;object-fit:contain!important}
+.brand-name{display:flex!important;flex-direction:column!important;line-height:1!important;white-space:nowrap}
+.brand-name strong{font:800 25px Manrope,Arial,sans-serif!important;letter-spacing:1.2px!important;color:#101b49!important}
+.brand-name span{font:500 17px Manrope,Arial,sans-serif!important;color:#101b49!important;margin-top:5px!important}
+.hero{position:relative;overflow:hidden;background:#fff!important;color:#101b49!important;padding:86px 0 0!important}
+.hero h1{color:#101b49!important;max-width:760px;font-size:clamp(48px,6vw,78px);letter-spacing:-.055em;line-height:1.06}
+.hero h1 span{background:linear-gradient(95deg,#12b9ce,#1766d8 52%,#7424d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:#31436d!important}.hero-lede{color:#596783!important;max-width:590px}.hero-note{color:#64718b!important}
+.button-primary{background:linear-gradient(100deg,#10b9ce,#1765d5 60%,#7627d8)!important}
+.button-quiet{border-color:#dce4ef!important;color:#26365f!important}
+.hero-grid{grid-template-columns:1.12fr .88fr;align-items:center;min-height:490px}
+.hero-art{height:420px!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;transform:none!important}
+.hero-emblem{width:260px;height:260px;display:grid;place-items:center;z-index:2}
+.hero-emblem img{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 18px 30px #203d7b1c)}
+.hero-orbit{position:absolute;border:1px solid #dce9f5;border-radius:50%;transform:rotate(-24deg)}
+.orbit-one{width:390px;height:210px}.orbit-two{width:330px;height:170px;transform:rotate(34deg);border-color:#e9defb}
+.hero-art-caption{position:absolute;bottom:30px;font-size:9px;letter-spacing:2px;color:#64718b}
+.hero-bottom{border-top:1px solid #e9eef5!important;color:#506080!important;padding-top:23px;padding-bottom:23px}
+.section-kicker{color:#6654c9!important}.services{background:#f7faff!important}
+.service-card{background:#fff!important;border:1px solid #e6edf5!important;box-shadow:0 10px 30px #243d6d08}
+.service-icon{background:#eff7ff!important;color:#275fd0!important}
+.employer-panel{background:linear-gradient(135deg,#1259c8,#163c91)!important}
+.candidate-panel{background:linear-gradient(135deg,#f0fbff,#f6f0ff)!important;color:#101b49!important}
+.candidate-panel p,.candidate-panel .section-kicker{color:#53617d!important}
+.button-light{background:#fff!important;color:#184eaa!important}.button-outline{border-color:#cdd9eb!important;color:#24345d!important}
+.contact-section{background:linear-gradient(110deg,#123d91,#155abf 52%,#6527bd)!important}
+.footer{background:#fff!important;color:#101b49!important;border-top:1px solid #e9eef5}
+.footer-brand .brand-name strong,.footer-brand .brand-name span{color:#101b49!important}
+.footer-main>p,.back-top,.footer-bottom{color:#687590!important}.footer-bottom{border-color:#e7edf4!important}
+@media(max-width:640px){.site-header{height:72px}.brand-logo{width:43px!important;height:43px!important;max-width:43px!important;max-height:43px!important;flex-basis:43px!important}.brand-name strong{font-size:20px!important}.brand-name span{font-size:14px!important}.hero{padding-top:54px!important}.hero-grid{display:block;min-height:0}.hero h1{font-size:48px}.hero-art{height:260px!important;margin:5px auto 0!important}.hero-emblem{width:175px;height:175px}.orbit-one{width:270px;height:150px}.orbit-two{width:235px;height:125px}.hero-art-caption{bottom:12px;font-size:8px}}
