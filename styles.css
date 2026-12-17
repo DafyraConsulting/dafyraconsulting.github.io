@@ -46,3 +46,11 @@
 .footer-brand .brand-name strong,.footer-brand .brand-name span{color:#101b49!important}
 .footer-main>p,.back-top,.footer-bottom{color:#687590!important}.footer-bottom{border-color:#e7edf4!important}
 @media(max-width:640px){.site-header{height:72px}.brand-logo{width:43px!important;height:43px!important;max-width:43px!important;max-height:43px!important;flex-basis:43px!important}.brand-name strong{font-size:20px!important}.brand-name span{font-size:14px!important}.hero{padding-top:54px!important}.hero-grid{display:block;min-height:0}.hero h1{font-size:48px}.hero-art{height:260px!important;margin:5px auto 0!important}.hero-emblem{width:175px;height:175px}.orbit-one{width:270px;height:150px}.orbit-two{width:235px;height:125px}.hero-art-caption{bottom:12px;font-size:8px}}
+
+/* Use the supplied original logo artwork file */
+.brand{gap:0!important}
+.brand-logo{display:block!important;width:112px!important;height:78px!important;max-width:112px!important;max-height:78px!important;flex:0 0 auto!important;object-fit:contain!important}
+.hero-emblem{width:min(360px,100%)!important;height:auto!important;aspect-ratio:1/1!important}
+.hero-emblem img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;filter:none!important}
+.footer-brand .brand-logo{width:128px!important;height:104px!important;max-width:128px!important;max-height:104px!important}
+@media(max-width:640px){.brand-logo{width:90px!important;height:64px!important;max-width:90px!important;max-height:64px!important}.hero-emblem{width:260px!important}.footer-brand .brand-logo{width:110px!important;height:90px!important}}
