@@ -3,11 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Dafyra Consulting connects businesses with talent through focused IT, non-IT, sales and volume recruitment. Talent. Opportunity. Growth.">
+  <meta name="theme-color" content="#0B1230">
+  <title>Dafyra Consulting | Recruitment, Talent Acquisition &amp; Staffing</title>
+  <meta name="description" content="Dafyra Consulting connects growing businesses with vetted IT, corporate, sales, and executive talent across India through precision screening and dedicated delivery.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./dafyra-logo.png">
+  <link rel="apple-touch-icon" href="./dafyra-logo.png">
+
+  <!-- Open Graph & Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dafyra Consulting">
   <meta property="og:title" content="Dafyra Consulting | Talent. Opportunity. Growth.">
-  <meta property="og:description" content="Dafyra Consulting connects businesses with talent through focused IT, non-IT, sales and volume recruitment.">
-  <title>Dafyra Consulting | Talent. Opportunity. Growth.</title>
+  <meta property="og:description" content="Connecting growing businesses with vetted IT, corporate, sales, and executive talent across India. 48-hour initial shortlists with dedicated account partners.">
+  <meta property="og:image" content="./dafyra-logo.png">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dafyra Consulting | Talent. Opportunity. Growth.">
+  <meta name="twitter:description" content="Connecting growing businesses with vetted IT, corporate, sales, and executive talent across India.">
+  <meta name="twitter:image" content="./dafyra-logo.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EmploymentAgency",
+    "name": "Dafyra Consulting",
+    "description": "Recruitment, talent acquisition, and staffing consultancy specializing in IT, corporate, sales, volume, and executive hiring.",
+    "logo": "./dafyra-logo.png",
+    "areaServed": "IN"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -20,14 +47,14 @@
   <header class="site-header">
     <div class="nav-bar">
       <a class="brand" href="#home" aria-label="Dafyra Consulting home">
-        <img class="brand-logo" src="./dafyra-logo.png" alt="Dafyra Consulting — Recruitment, Talent Acquisition and Staffing" width="44" height="44">
+        <img class="brand-logo" src="./dafyra-logo.png" alt="Dafyra Consulting — Recruitment, Talent Acquisition and Staffing" width="56" height="56">
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#services">Capabilities</a>
-        <a href="#employers">Employers</a>
-        <a href="#candidates">Candidates</a>
+        <a href="#opportunities">Opportunities</a>
+        <a href="#pathways">Pathways</a>
         <a href="#approach">Approach</a>
         <a class="nav-mobile-cta" href="#contact">Start a Conversation</a>
       </nav>
@@ -67,11 +94,11 @@
           </p>
           <h1>Connecting businesses with <span>the right talent.</span></h1>
           <p class="hero-lede">
-            We partner with growing organizations to source, evaluate, and place professionals who bring the right skills, judgment, and long-term capability to their teams.
+            We partner with growing organizations across India to source, evaluate, and place professionals who bring the right skills, judgment, and long-term capability to their teams.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact" data-set-mode="employer">Discuss a Hiring Mandate</a>
-            <a class="btn-link" href="#services">Explore Capabilities <span aria-hidden="true">→</span></a>
+            <a class="btn-link" href="#opportunities">View Open Mandates <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
@@ -90,34 +117,35 @@
         </div>
       </div>
 
+      <!-- Metrics / SLA Bar -->
       <div class="hero-strip-wrap">
-        <div class="wrap hero-strip">
+        <div class="wrap hero-strip" aria-label="Service level highlights">
           <div class="strip-item">
             <span class="strip-num">01.</span>
             <div>
-              <strong>IT &amp; Technology</strong>
-              <span>Engineering, cloud, and digital delivery</span>
+              <strong>48-hr Initial Shortlist</strong>
+              <span>Calibrated profiles delivered within two business days</span>
             </div>
           </div>
           <div class="strip-item">
             <span class="strip-num">02.</span>
             <div>
-              <strong>Non-IT &amp; Corporate</strong>
-              <span>Operations, finance, and governance</span>
+              <strong>Dedicated Account Partner</strong>
+              <span>Single point of contact from mandate brief to offer closure</span>
             </div>
           </div>
           <div class="strip-item">
             <span class="strip-num">03.</span>
             <div>
-              <strong>Sales &amp; Commercial</strong>
-              <span>Revenue growth and account leadership</span>
+              <strong>IT, Non-IT &amp; Volume Hiring</strong>
+              <span>Flexible delivery for single roles or multi-hire expansion</span>
             </div>
           </div>
           <div class="strip-item">
             <span class="strip-num">04.</span>
             <div>
-              <strong>Volume &amp; Executive</strong>
-              <span>Structured scaling and leadership search</span>
+              <strong>Pan-India Talent Network</strong>
+              <span>Active sourcing across Bengaluru, NCR, Mumbai &amp; major hubs</span>
             </div>
           </div>
         </div>
@@ -125,7 +153,7 @@
     </section>
 
     <section class="section about-section" id="about">
-      <div class="wrap split-editorial">
+      <div class="wrap split-editorial reveal">
         <div class="editorial-media">
           <figure class="media-frame editorial-photo-frame">
             <div class="media-fallback" aria-hidden="true">
@@ -158,7 +186,7 @@
 
     <section class="section services-section" id="services">
       <div class="wrap">
-        <div class="section-header-row">
+        <div class="section-header-row reveal">
           <div>
             <p class="section-kicker">Capabilities</p>
             <h2>Recruitment structured around <span>your business goals.</span></h2>
@@ -170,7 +198,7 @@
           </div>
         </div>
 
-        <div class="bento-grid" id="bento-grid">
+        <div class="bento-grid reveal" id="bento-grid">
           <article class="bento-card bento-featured" data-category="specialist">
             <div class="bento-featured-copy">
               <div class="card-meta-row">
@@ -272,79 +300,302 @@
             </div>
           </article>
         </div>
+
+        <!-- Industries & Roles Matrix -->
+        <div class="industries-block reveal" id="industries">
+          <div class="industries-head">
+            <div>
+              <p class="section-kicker">Industries &amp; Sectors</p>
+              <h3>Select a sector to explore roles and pre-fill your hiring inquiry.</h3>
+            </div>
+            <a class="btn-link" href="#contact" id="sector-jump-link">Continue to Inquiry Form <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="sector-matrix" role="group" aria-label="Industries and sectors">
+            <button type="button" class="sector-btn is-active" data-sector="IT & SaaS" data-practice="IT & Technology" data-roles="Full-Stack & Backend Engineers · Cloud / DevOps · Product Managers · QA & Data Leads">
+              IT &amp; SaaS
+            </button>
+            <button type="button" class="sector-btn" data-sector="BFSI" data-practice="Non-IT & Corporate" data-roles="Risk & Compliance · Relationship Managers · FP&A Analysts · FinTech Product & Ops">
+              BFSI
+            </button>
+            <button type="button" class="sector-btn" data-sector="Sales & B2B" data-practice="Sales & Business Development" data-roles="Enterprise Account Executives · BDR/SDR Teams · Key Account Managers · Pre-Sales">
+              Sales &amp; B2B
+            </button>
+            <button type="button" class="sector-btn" data-sector="E-commerce" data-practice="Bulk & Volume Hiring" data-roles="Category Managers · Growth & Performance Marketing · Supply Chain · Marketplace Ops">
+              E-commerce
+            </button>
+            <button type="button" class="sector-btn" data-sector="Operations & HR" data-practice="Non-IT & Corporate" data-roles="HR Business Partners · Talent Operations · Finance Controllers · Legal & Admin Leads">
+              Operations &amp; HR
+            </button>
+            <button type="button" class="sector-btn" data-sector="Manufacturing" data-practice="Permanent Placement" data-roles="Plant Operations · Procurement & Logistics · Quality Assurance · Industrial Engineering">
+              Manufacturing
+            </button>
+          </div>
+
+          <div class="sector-detail-bar" id="sector-detail-bar" aria-live="polite">
+            <div class="sector-detail-copy">
+              <strong id="sector-active-name">IT &amp; SaaS</strong>
+              <span id="sector-active-roles">Full-Stack &amp; Backend Engineers · Cloud / DevOps · Product Managers · QA &amp; Data Leads</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="sector-prefill-btn">
+              Use Sector in Inquiry
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section pathways-section">
-      <div class="wrap pathways-grid">
-        <article class="pathway-panel pathway-employer" id="employers">
-          <p class="section-kicker">For Employers</p>
-          <h2>Building a team? <span>Let us find your people.</span></h2>
-          <p class="pathway-lede">
-            Share your hiring goals, role specifications, and target timelines. We align quickly on the brief and deliver vetted shortlists without unnecessary noise.
-          </p>
-          <ul class="pathway-list">
-            <li>Role calibration &amp; market compensation context</li>
-            <li>Structured screening focused on capability and fit</li>
-            <li>Coordinated scheduling &amp; offer stage follow-through</li>
-          </ul>
-          <a class="btn btn-light" href="#contact" data-set-mode="employer">Submit a Hiring Mandate</a>
-        </article>
+    <!-- Featured Opportunities / Open Mandates Preview -->
+    <section class="section opportunities-section" id="opportunities">
+      <div class="wrap">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="section-kicker">Featured Opportunities</p>
+            <h2>Active mandates across <span>key hiring hubs.</span></h2>
+          </div>
 
-        <article class="pathway-panel pathway-candidate" id="candidates">
-          <p class="section-kicker">For Candidates</p>
-          <h2>Ready for your <span>next career move?</span></h2>
-          <p class="pathway-lede">
-            The right opportunity begins with a clear understanding of your strengths, domain expertise, and long-term career direction.
-          </p>
-          <ul class="pathway-list">
-            <li>Confidential profile review &amp; career alignment</li>
-            <li>Direct introductions to verified hiring teams</li>
-            <li>Transparent communication across every interview stage</li>
-          </ul>
-          <a class="btn btn-outline-dark" href="#contact" data-set-mode="candidate">Share Your Profile</a>
-        </article>
+          <div class="jobs-toolbar">
+            <div class="job-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="search"
+                id="job-search"
+                placeholder="Search role, skill, or city..."
+                aria-label="Search open roles by title, skill, or city"
+              >
+            </div>
+
+            <div class="practice-filters" role="tablist" aria-label="Filter open mandates by category">
+              <button type="button" class="job-filter-tab is-active" role="tab" aria-selected="true" data-job-filter="All">All</button>
+              <button type="button" class="job-filter-tab" role="tab" aria-selected="false" data-job-filter="IT">IT</button>
+              <button type="button" class="job-filter-tab" role="tab" aria-selected="false" data-job-filter="Sales">Sales</button>
+              <button type="button" class="job-filter-tab" role="tab" aria-selected="false" data-job-filter="Corporate">Corporate</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="jobs-grid reveal" id="jobs-grid">
+          <article class="job-card" data-job-category="IT" data-job-search="senior full-stack engineer react node typescript bengaluru hybrid">
+            <div class="job-card-top">
+              <div class="card-meta-row">
+                <span class="card-index">IT</span>
+                <span class="card-scope">Bengaluru · Hybrid</span>
+              </div>
+              <h3>Senior Full-Stack Engineer (React &amp; Node.js)</h3>
+              <p class="job-summary">
+                Lead core product architecture and API scalability for a Series-B B2B SaaS engineering team.
+              </p>
+              <p class="job-specs">5–8 yrs experience · Permanent · Immediate to 30 days</p>
+            </div>
+            <div class="job-card-footer">
+              <button type="button" class="btn btn-primary btn-sm apply-role-btn" data-role="Senior Full-Stack Engineer (React & Node.js)" data-location="Bengaluru · Hybrid" data-practice="IT & Technology">
+                Apply Now
+              </button>
+            </div>
+          </article>
+
+          <article class="job-card" data-job-category="Sales" data-job-search="enterprise account executive saas b2b sales gurugram delhi ncr">
+            <div class="job-card-top">
+              <div class="card-meta-row">
+                <span class="card-index">Sales</span>
+                <span class="card-scope">Gurugram · Delhi NCR</span>
+              </div>
+              <h3>Enterprise Account Executive (B2B SaaS)</h3>
+              <p class="job-summary">
+                Own mid-market and enterprise new-logo acquisition across India and APAC with full-cycle closing ownership.
+              </p>
+              <p class="job-specs">4–7 yrs experience · Permanent · Competitive + Variable</p>
+            </div>
+            <div class="job-card-footer">
+              <button type="button" class="btn btn-primary btn-sm apply-role-btn" data-role="Enterprise Account Executive (B2B SaaS)" data-location="Gurugram · Delhi NCR" data-practice="Sales & Business Development">
+                Apply Now
+              </button>
+            </div>
+          </article>
+
+          <article class="job-card" data-job-category="Corporate" data-job-search="finance fp&a manager corporate financial planning mumbai hybrid">
+            <div class="job-card-top">
+              <div class="card-meta-row">
+                <span class="card-index">Corporate</span>
+                <span class="card-scope">Mumbai · Hybrid</span>
+              </div>
+              <h3>Manager – Finance &amp; FP&amp;A</h3>
+              <p class="job-summary">
+                Partner with executive leadership on annual budgeting, unit-economics reporting, and investor readiness.
+              </p>
+              <p class="job-specs">6–9 yrs experience · Permanent · CA / MBA Finance</p>
+            </div>
+            <div class="job-card-footer">
+              <button type="button" class="btn btn-primary btn-sm apply-role-btn" data-role="Manager – Finance & FP&A" data-location="Mumbai · Hybrid" data-practice="Non-IT & Corporate">
+                Apply Now
+              </button>
+            </div>
+          </article>
+
+          <article class="job-card" data-job-category="IT" data-job-search="cloud devops lead aws kubernetes terraform hyderabad remote">
+            <div class="job-card-top">
+              <div class="card-meta-row">
+                <span class="card-index">IT</span>
+                <span class="card-scope">Hyderabad · Remote Flex</span>
+              </div>
+              <h3>Cloud &amp; DevOps Lead (AWS / Kubernetes)</h3>
+              <p class="job-summary">
+                Architect multi-region infrastructure automation, CI/CD reliability, and security compliance pipelines.
+              </p>
+              <p class="job-specs">6–10 yrs experience · Permanent · Cloud Platform</p>
+            </div>
+            <div class="job-card-footer">
+              <button type="button" class="btn btn-primary btn-sm apply-role-btn" data-role="Cloud & DevOps Lead (AWS / Kubernetes)" data-location="Hyderabad · Remote Flex" data-practice="IT & Technology">
+                Apply Now
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="jobs-empty" id="jobs-empty" hidden>
+          <p>No active mandates matched your search criteria.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-jobs-btn">Reset Mandate Filters</button>
+        </div>
       </div>
     </section>
 
+    <!-- Dual Pathway Interactive Tabs (For Employers / For Candidates) -->
+    <section class="section pathways-section" id="pathways">
+      <div class="wrap reveal">
+        <div class="pathways-header" id="employers">
+          <div>
+            <p class="section-kicker">Tailored Partnerships</p>
+            <h2>Built for hiring teams and <span>ambitious professionals.</span></h2>
+          </div>
+
+          <div class="pathway-tabs" role="tablist" aria-label="Select audience pathway">
+            <button type="button" class="pathway-tab is-active" role="tab" aria-selected="true" data-pathway="employers">
+              For Employers
+            </button>
+            <button type="button" class="pathway-tab" role="tab" aria-selected="false" data-pathway="candidates" id="candidates">
+              For Candidates
+            </button>
+          </div>
+        </div>
+
+        <div class="pathway-stage pathway-employer-view" id="pathway-employers-panel" role="tabpanel">
+          <div class="pathway-intro-col">
+            <p class="section-kicker">Employer Solutions</p>
+            <h3>Building a team? <span>Choose a delivery model matched to your timeline.</span></h3>
+            <p>
+              Share your role specifications, team structure, and target timelines. We align quickly on the brief and deliver vetted shortlists without unnecessary noise.
+            </p>
+            <a class="btn btn-light" href="#contact" data-set-mode="employer">Submit a Hiring Mandate</a>
+          </div>
+
+          <div class="pathway-cards-col">
+            <article class="pathway-subcard">
+              <span class="card-index">01.</span>
+              <h4>Permanent Staffing</h4>
+              <p>Focused search and competency evaluation for long-term full-time roles across engineering, corporate, and commercial teams.</p>
+            </article>
+            <article class="pathway-subcard">
+              <span class="card-index">02.</span>
+              <h4>Contract &amp; Volume Hiring</h4>
+              <p>Structured pipelines, standardized screening scorecards, and rapid interview coordination for multi-hire expansions.</p>
+            </article>
+            <article class="pathway-subcard">
+              <span class="card-index">03.</span>
+              <h4>Leadership Search</h4>
+              <p>Confidential, research-driven mandates for principal specialists, department heads, and senior strategic leaders.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="pathway-stage pathway-candidate-view" id="pathway-candidates-panel" role="tabpanel" hidden>
+          <div class="pathway-intro-col">
+            <p class="section-kicker">Candidate Representation</p>
+            <h3>Ready for your <span>next career move?</span></h3>
+            <p>
+              The right opportunity begins with an honest conversation about your strengths, domain depth, and where you want to grow next.
+            </p>
+            <div class="pathway-cta-group">
+              <a class="btn btn-primary" href="#contact" data-set-mode="candidate">Submit Your Profile</a>
+              <a class="btn btn-outline-dark" href="#opportunities">Explore Open Mandates</a>
+            </div>
+          </div>
+
+          <div class="pathway-cards-col">
+            <article class="pathway-subcard">
+              <span class="card-index">01.</span>
+              <h4>Submit Your Profile</h4>
+              <p>Share your current role, experience, and LinkedIn or portfolio confidentially—we never forward your CV without prior consent.</p>
+            </article>
+            <article class="pathway-subcard">
+              <span class="card-index">02.</span>
+              <h4>Get Interview-Ready</h4>
+              <p>Receive clear role expectations, team context, and structured feedback at every step of the evaluation process.</p>
+            </article>
+            <article class="pathway-subcard">
+              <span class="card-index">03.</span>
+              <h4>Explore Open Mandates</h4>
+              <p>Gain direct access to verified openings across fast-growing Indian startups, SaaS companies, and enterprise teams.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Process Timeline -->
     <section class="section approach-section" id="approach">
-      <div class="wrap approach-grid">
-        <div class="approach-intro">
-          <p class="section-kicker">Our Approach</p>
-          <h2>Clear conversations. <span>Considered connections.</span></h2>
-          <p>
-            Every mandate follows a disciplined three-stage workflow designed to respect both hiring managers' time and candidates' aspirations.
+      <div class="wrap reveal">
+        <div class="approach-header">
+          <div>
+            <p class="section-kicker">Our Approach</p>
+            <h2>A disciplined three-step <span>recruitment workflow.</span></h2>
+          </div>
+          <p class="approach-sub">
+            Every mandate follows a transparent progression built to respect hiring managers' calendars and candidates' career goals.
           </p>
         </div>
 
-        <ol class="approach-steps">
-          <li class="approach-step">
-            <span class="step-num">01.</span>
-            <div class="step-body">
-              <h3>Understand</h3>
-              <p>Begin with the business objective, team structure, and essential capabilities required for success in the role.</p>
+        <ol class="timeline-grid">
+          <li class="timeline-card">
+            <div class="timeline-top">
+              <span class="step-num">01.</span>
+              <span class="timeline-arrow" aria-hidden="true">→</span>
             </div>
+            <h3>Mandate Discovery</h3>
+            <p>
+              Align on the business objective, core technical or functional competencies, compensation bands, and team culture before sourcing begins.
+            </p>
           </li>
-          <li class="approach-step">
-            <span class="step-num">02.</span>
-            <div class="step-body">
-              <h3>Identify</h3>
-              <p>Conduct focused sourcing and structured candidate evaluation centered on verified skills and growth potential.</p>
+
+          <li class="timeline-card">
+            <div class="timeline-top">
+              <span class="step-num">02.</span>
+              <span class="timeline-arrow" aria-hidden="true">→</span>
             </div>
+            <h3>Precision Screening</h3>
+            <p>
+              Conduct targeted market mapping and structured phone evaluations so only verified, genuinely interested professionals reach your shortlist.
+            </p>
           </li>
-          <li class="approach-step">
-            <span class="step-num">03.</span>
-            <div class="step-body">
-              <h3>Connect</h3>
-              <p>Facilitate decisive conversations, timely feedback, and smooth coordination from initial introduction through offer acceptance.</p>
+
+          <li class="timeline-card">
+            <div class="timeline-top">
+              <span class="step-num">03.</span>
+              <span class="timeline-check" aria-hidden="true">✓</span>
             </div>
+            <h3>Interview &amp; Closure</h3>
+            <p>
+              Coordinate decisive interview loops, gather timely feedback from both sides, and support smooth offer negotiation through joining.
+            </p>
           </li>
         </ol>
       </div>
     </section>
 
     <section class="section contact-section" id="contact">
-      <div class="wrap contact-grid">
+      <div class="wrap contact-grid reveal">
         <div class="contact-copy">
           <p class="section-kicker">Get in Touch</p>
           <h2>Every great team starts with a <span>conversation.</span></h2>
@@ -370,45 +621,83 @@
 
         <div class="contact-card">
           <div class="mode-switch" role="tablist" aria-label="Select inquiry type">
-            <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="employer">I am hiring</button>
-            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="candidate">I am a candidate</button>
+            <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="employer">Hire Talent</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="candidate">Submit CV / Profile</button>
           </div>
 
           <form id="inquiry-form" novalidate>
             <input type="hidden" name="mode" id="inquiry-mode" value="employer">
 
-            <div class="form-row">
-              <div class="field">
-                <label for="inquiry-name">Full Name</label>
-                <input id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required>
+            <!-- Employer-mode specific fields -->
+            <div id="employer-fields">
+              <div class="form-row">
+                <div class="field">
+                  <label for="emp-company">Company Name</label>
+                  <input id="emp-company" name="company" type="text" autocomplete="organization" placeholder="e.g. Northstar Systems India">
+                </div>
+                <div class="field">
+                  <label for="emp-role-headcount">Role / Headcount</label>
+                  <input id="emp-role-headcount" name="roleHeadcount" type="text" placeholder="e.g. 2 Senior Backend Engineers">
+                </div>
               </div>
-              <div class="field">
-                <label for="inquiry-email">Email Address</label>
-                <input id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="emp-email">Work Email</label>
+                  <input id="emp-email" name="workEmail" type="email" autocomplete="email" placeholder="name@company.com">
+                </div>
+                <div class="field">
+                  <label for="emp-phone">Phone Number</label>
+                  <input id="emp-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX">
+                </div>
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="field">
-                <label for="inquiry-org" id="org-label">Company / Organization</label>
-                <input id="inquiry-org" name="organization" type="text" autocomplete="organization" placeholder="e.g. Northstar Systems">
+            <!-- Candidate-mode specific fields -->
+            <div id="candidate-fields" hidden>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cand-name">Full Name</label>
+                  <input id="cand-name" name="fullName" type="text" autocomplete="name" placeholder="e.g. Aarav Mehta">
+                </div>
+                <div class="field">
+                  <label for="cand-role">Current Role</label>
+                  <input id="cand-role" name="currentRole" type="text" placeholder="e.g. Senior Product Engineer">
+                </div>
               </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="cand-email">Email Address</label>
+                  <input id="cand-email" name="candidateEmail" type="email" autocomplete="email" placeholder="you@domain.com">
+                </div>
+                <div class="field">
+                  <label for="cand-exp">Total Experience</label>
+                  <input id="cand-exp" name="experience" type="text" placeholder="e.g. 5.5 years">
+                </div>
+              </div>
+
               <div class="field">
-                <label for="inquiry-practice">Practice Area</label>
-                <select id="inquiry-practice" name="practice">
-                  <option value="IT & Technology">IT &amp; Technology</option>
-                  <option value="Non-IT & Corporate">Non-IT &amp; Corporate</option>
-                  <option value="Sales & Business Development">Sales &amp; Business Development</option>
-                  <option value="Bulk & Volume Hiring">Bulk &amp; Volume Hiring</option>
-                  <option value="Permanent Placement">Permanent Placement</option>
-                  <option value="Executive Search">Executive Search</option>
-                </select>
+                <label for="cand-linkedin">LinkedIn / Portfolio URL</label>
+                <input id="cand-linkedin" name="linkedinUrl" type="url" placeholder="https://linkedin.com/in/your-profile">
               </div>
             </div>
 
             <div class="field">
-              <label for="inquiry-message" id="message-label">Hiring Mandate &amp; Role Details</label>
-              <textarea id="inquiry-message" name="message" rows="4" placeholder="Share the role title, key skills, headcount, or target timeline..." required></textarea>
+              <label for="inquiry-practice">Practice Area</label>
+              <select id="inquiry-practice" name="practice">
+                <option value="IT & Technology">IT &amp; Technology</option>
+                <option value="Non-IT & Corporate">Non-IT &amp; Corporate</option>
+                <option value="Sales & Business Development">Sales &amp; Business Development</option>
+                <option value="Bulk & Volume Hiring">Bulk &amp; Volume Hiring</option>
+                <option value="Permanent Placement">Permanent Placement</option>
+                <option value="Executive Search">Executive Search</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="inquiry-message" id="message-label">Hiring Mandate &amp; Details</label>
+              <textarea id="inquiry-message" name="message" rows="4" placeholder="Share key skills, location, compensation range, or target timeline..." required></textarea>
             </div>
 
             <div class="form-error" id="form-error" role="alert" hidden>
@@ -419,7 +708,7 @@
               <span id="form-error-text"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">Send Inquiry</button>
+            <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">Send Hiring Mandate</button>
           </form>
 
           <div class="form-success" id="form-success" hidden>
@@ -447,14 +736,14 @@
   <footer class="site-footer">
     <div class="wrap footer-top">
       <a class="brand footer-brand" href="#home" aria-label="Dafyra Consulting home">
-        <img class="footer-logo" src="./dafyra-logo.png" alt="Dafyra Consulting — Recruitment, Talent Acquisition and Staffing" width="112" height="112">
+        <img class="footer-logo" src="./dafyra-logo.png" alt="Dafyra Consulting — Recruitment, Talent Acquisition and Staffing" width="56" height="56">
       </a>
 
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="#about">About</a>
         <a href="#services">Capabilities</a>
-        <a href="#employers">Employers</a>
-        <a href="#candidates">Candidates</a>
+        <a href="#opportunities">Opportunities</a>
+        <a href="#pathways">Pathways</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -466,5 +755,103 @@
       <span>Talent · Opportunity · Growth</span>
     </div>
   </footer>
+
+  <!-- Role Application Modal -->
+  <div class="modal-backdrop" id="apply-modal" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <p class="section-kicker" id="apply-modal-meta">Role Application</p>
+          <h3 id="apply-modal-title">Apply for Position</h3>
+        </div>
+        <button type="button" class="modal-close" id="apply-modal-close" aria-label="Close application modal">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="apply-form" novalidate>
+        <input type="hidden" id="apply-role-input" name="roleTitle" value="">
+        <input type="hidden" id="apply-practice-input" name="practice" value="">
+
+        <div class="form-row">
+          <div class="field">
+            <label for="apply-name">Full Name</label>
+            <input id="apply-name" name="name" type="text" autocomplete="name" placeholder="e.g. Ananya Rao" required>
+          </div>
+          <div class="field">
+            <label for="apply-email">Email Address</label>
+            <input id="apply-email" name="email" type="email" autocomplete="email" placeholder="you@domain.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="apply-phone">Phone Number</label>
+            <input id="apply-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX" required>
+          </div>
+          <div class="field">
+            <label for="apply-experience">Relevant Experience</label>
+            <input id="apply-experience" name="experience" type="text" placeholder="e.g. 6 years · Bengaluru" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="apply-linkedin">LinkedIn / Portfolio URL</label>
+          <input id="apply-linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/your-profile">
+        </div>
+
+        <div class="field">
+          <label for="apply-note">Key Highlights &amp; Notice Period</label>
+          <textarea id="apply-note" name="note" rows="3" placeholder="Briefly share your relevant stack/domain experience and current notice period..." required></textarea>
+        </div>
+
+        <div class="form-error" id="apply-error" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 4.5v4M8 11.25v.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="apply-error-text"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="apply-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="apply-submit-btn">Submit Application</button>
+        </div>
+      </form>
+
+      <div class="form-success" id="apply-success" hidden>
+        <div class="success-header">
+          <span class="success-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <p class="success-ref">Reference <span id="apply-ref-id"></span></p>
+            <h3>Application submitted</h3>
+          </div>
+        </div>
+        <p class="success-body" id="apply-success-body"></p>
+        <button type="button" class="btn btn-primary" id="apply-done-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Quick-Connect Button -->
+  <a
+    class="whatsapp-fab"
+    id="whatsapp-fab"
+    href="https://wa.me/919800000000?text=Hello%20Dafyra%20Consulting%2C%20I%20would%20like%20to%20connect%20regarding%20recruitment."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Quick connect on WhatsApp"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.93.55 3.81 1.59 5.44L2 22l4.72-1.53A9.97 9.97 0 0012.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.79 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.14.17-.3.38-.43.51-.14.15-.29.31-.12.6.17.29.75 1.24 1.61 2 .99.88 1.82 1.15 2.11 1.29.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.68.79 1.97.94.29.15.48.22.55.34.07.12.07.69-.17 1.37z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
 </body>
 </html>
