@@ -11,9 +11,13 @@ const PORT = Number(process.env.PORT) || 3000;
 app.use(express.json({ limit: '64kb' }));
 
 // Static assets
-app.use('/assets/aistudio', express.static(path.join(__dirname, 'public', 'assets', 'aistudio')));
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 app.use('/src/assets/images', express.static(path.join(__dirname, 'src', 'assets', 'images')));
+
+app.get('/dafyra-logo.png', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'dafyra-logo.png'));
+});
 
 app.get('/styles.css', (_req, res) => {
   res.sendFile(path.join(__dirname, 'styles.css'));
