@@ -5,76 +5,466 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Dafyra Consulting connects businesses with talent through focused IT, non-IT, sales and volume recruitment. Talent. Opportunity. Growth.">
+  <meta property="og:title" content="Dafyra Consulting | Talent. Opportunity. Growth.">
+  <meta property="og:description" content="Dafyra Consulting connects businesses with talent through focused IT, non-IT, sales and volume recruitment.">
   <title>Dafyra Consulting | Talent. Opportunity. Growth.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <header class="site-header">
-    <nav class="nav wrap" aria-label="Main navigation">
+    <div class="nav-bar">
       <a class="brand" href="#home" aria-label="Dafyra Consulting home">
-        <img class="brand-logo" src="assets/dafyra-consulting-logo.webp" alt="Dafyra Consulting — Recruitment, Talent Acquisition and Staffing">
+        <img class="brand-logo" src="/assets/aistudio/dafyra_consulting_logo_500x500_c23a7f52.png" alt="Dafyra Consulting — Recruitment, Talent Acquisition and Staffing" width="44" height="44">
       </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button>
-      <div class="nav-links" id="nav-links">
-        <a href="#about">About</a><a href="#services">Services</a><a href="#employers">Employers</a><a href="#candidates">Candidates</a>
-        <a class="nav-cta" href="#contact">Let's connect <span aria-hidden="true">↗</span></a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Capabilities</a>
+        <a href="#employers">Employers</a>
+        <a href="#candidates">Candidates</a>
+        <a href="#approach">Approach</a>
+        <a class="nav-mobile-cta" href="#contact">Start a Conversation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn nav-cta-pill" href="#contact">
+          <span>Start a Conversation</span>
+          <svg class="cta-arrow-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="dafyra-arrow-grad" x1="2" y1="14" x2="14" y2="2" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00c8df"/>
+                <stop offset="55%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="url(#dafyra-arrow-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+          <span></span>
+          <span></span>
+        </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero" id="home">
-      <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> RECRUITMENT | TALENT ACQUISITION | STAFFING</p>
+          <p class="eyebrow">
+            <span>Recruitment</span>
+            <span class="eyebrow-sep" aria-hidden="true">|</span>
+            <span>Talent Acquisition</span>
+            <span class="eyebrow-sep" aria-hidden="true">|</span>
+            <span>Staffing</span>
+          </p>
           <h1>Connecting businesses with <span>the right talent.</span></h1>
-          <p class="hero-lede">We help organisations find people who bring the right skills, perspective and potential to their teams.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#employers">I'm hiring <span>↗</span></a><a class="button button-quiet" href="#services">Explore our services <span>↓</span></a></div>
-          <div class="hero-note"><span class="note-dot"></span> Connecting businesses with the right talent.</div>
+          <p class="hero-lede">
+            We partner with growing organizations to source, evaluate, and place professionals who bring the right skills, judgment, and long-term capability to their teams.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact" data-set-mode="employer">Discuss a Hiring Mandate</a>
+            <a class="btn-link" href="#services">Explore Capabilities <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-        <div class="hero-art" aria-hidden="true"><div class="hero-emblem"><img src="assets/dafyra-consulting-logo.webp" alt="Dafyra Consulting logo"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><span class="hero-art-caption">TALENT · OPPORTUNITY · GROWTH</span></div>
+
+        <div class="hero-media">
+          <figure class="media-frame hero-photo-frame">
+            <div class="media-fallback" aria-hidden="true">
+              <img src="/assets/aistudio/dafyra_consulting_logo_500x500_c23a7f52.png" alt="" width="88" height="88">
+            </div>
+            <img
+              src="/src/assets/images/hero_indian_team_1797544225645.jpg"
+              alt="Three young Indian professionals collaborating over a laptop in a sunlit modern glass office"
+              referrerpolicy="no-referrer"
+              loading="eager"
+            >
+          </figure>
+        </div>
       </div>
-      <div class="hero-bottom wrap"><span>IT &amp; TECHNOLOGY</span><span>NON-IT &amp; CORPORATE</span><span>SALES &amp; BUSINESS DEVELOPMENT</span><span>BULK &amp; VOLUME HIRING</span></div>
+
+      <div class="hero-strip-wrap">
+        <div class="wrap hero-strip">
+          <div class="strip-item">
+            <span class="strip-num">01.</span>
+            <div>
+              <strong>IT &amp; Technology</strong>
+              <span>Engineering, cloud, and digital delivery</span>
+            </div>
+          </div>
+          <div class="strip-item">
+            <span class="strip-num">02.</span>
+            <div>
+              <strong>Non-IT &amp; Corporate</strong>
+              <span>Operations, finance, and governance</span>
+            </div>
+          </div>
+          <div class="strip-item">
+            <span class="strip-num">03.</span>
+            <div>
+              <strong>Sales &amp; Commercial</strong>
+              <span>Revenue growth and account leadership</span>
+            </div>
+          </div>
+          <div class="strip-item">
+            <span class="strip-num">04.</span>
+            <div>
+              <strong>Volume &amp; Executive</strong>
+              <span>Structured scaling and leadership search</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="intro section wrap" id="about">
-      <div class="section-kicker">01 / ABOUT DAFYRA</div>
-      <div class="intro-content"><h2>Good hiring is more than filling a vacancy. <span>It's building what's next.</span></h2>
-        <div class="intro-text"><p>Dafyra Consulting is a recruitment and talent acquisition consultancy focused on connecting businesses with the people they need to grow.</p><p>We bring a considered, responsive approach to talent sourcing, candidate screening and recruitment coordination — for individual positions as well as volume hiring requirements.</p><a class="text-link" href="#contact">Start a conversation <span>↗</span></a></div>
+    <section class="section about-section" id="about">
+      <div class="wrap split-editorial">
+        <div class="editorial-media">
+          <figure class="media-frame editorial-photo-frame">
+            <div class="media-fallback" aria-hidden="true">
+              <img src="/assets/aistudio/dafyra_consulting_logo_500x500_c23a7f52.png" alt="" width="84" height="84">
+            </div>
+            <img
+              src="/src/assets/images/about_indian_consultation_1797544226065.jpg"
+              alt="Indian talent consultant having an engaging conversation with a candidate across an oak office table with coffee and a tablet"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+            >
+          </figure>
+        </div>
+
+        <div class="editorial-copy">
+          <p class="section-kicker">About Dafyra</p>
+          <h2>Good hiring is more than filling a vacancy. <span>It is building what comes next.</span></h2>
+          <p>
+            Dafyra Consulting is a recruitment and talent acquisition consultancy focused on connecting businesses with the people they need to execute and grow with confidence.
+          </p>
+          <p>
+            We bring a considered, responsive approach to market mapping, candidate screening, and interview coordination—supporting critical individual appointments as well as structured multi-role hiring programs.
+          </p>
+          <div class="editorial-footer">
+            <a class="btn-link" href="#contact">Schedule a Consultation <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="services section" id="services">
+    <section class="section services-section" id="services">
       <div class="wrap">
-        <div class="section-heading"><div><div class="section-kicker">02 / WHAT WE DO</div><h2>Recruitment that<br><span>moves with your goals.</span></h2></div><p>Focused talent support across roles, teams and business functions.</p></div>
-        <div class="service-grid">
-          <article class="service-card"><span class="service-number">01</span><div class="service-icon">⌘</div><h3>IT &amp; Technology</h3><p>Finding technical talent across technology and digital roles.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">02</span><div class="service-icon">◈</div><h3>Non-IT &amp; Corporate</h3><p>Supporting business, operations and corporate hiring needs.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">03</span><div class="service-icon">↗</div><h3>Sales &amp; Business Development</h3><p>Connecting organisations with people who build relationships and drive growth.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">04</span><div class="service-icon">▦</div><h3>Bulk &amp; Volume Hiring</h3><p>Structured sourcing and coordination for multiple open positions.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">05</span><div class="service-icon">◎</div><h3>Permanent Placement</h3><p>Helping employers identify professionals for long-term roles.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-number">06</span><div class="service-icon">✳</div><h3>Executive Search</h3><p>Focused search support for specialised and leadership requirements.</p><span class="service-arrow">↗</span></article>
+        <div class="section-header-row">
+          <div>
+            <p class="section-kicker">Capabilities</p>
+            <h2>Recruitment structured around <span>your business goals.</span></h2>
+          </div>
+          <div class="practice-filters" role="tablist" aria-label="Filter recruitment capabilities">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All Practices</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="specialist">Core Functions</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="strategic">Scale &amp; Leadership</button>
+          </div>
+        </div>
+
+        <div class="bento-grid" id="bento-grid">
+          <article class="bento-card bento-featured" data-category="specialist">
+            <div class="bento-featured-copy">
+              <div class="card-meta-row">
+                <span class="card-index">01.</span>
+                <span class="card-scope">Technical Delivery</span>
+              </div>
+              <h3>IT &amp; Technology</h3>
+              <p>
+                Targeted sourcing for software engineering, cloud infrastructure, data, cybersecurity, and digital product teams—calibrated to your architecture and stage of growth.
+              </p>
+              <button type="button" class="card-action" data-select-practice="IT & Technology" data-set-mode="employer">
+                Inquire about IT hiring <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <figure class="media-frame bento-featured-media">
+              <div class="media-fallback" aria-hidden="true">
+                <img src="/assets/aistudio/dafyra_consulting_logo_500x500_c23a7f52.png" alt="" width="76" height="76">
+              </div>
+              <img
+                src="/src/assets/images/tech_indian_workspace_1797544227136.jpg"
+                alt="Young Indian software and product professionals collaborating at workstations in a bright modern glass office"
+                referrerpolicy="no-referrer"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="bento-card bento-side" data-category="specialist">
+            <div class="card-meta-row">
+              <span class="card-index">02.</span>
+              <span class="card-scope">Business Infrastructure</span>
+            </div>
+            <h3>Non-IT &amp; Corporate</h3>
+            <p>
+              Supporting finance, operations, human resources, legal, and administrative hiring with professionals who strengthen organizational discipline.
+            </p>
+            <button type="button" class="card-action" data-select-practice="Non-IT & Corporate" data-set-mode="employer">
+              Inquire about corporate roles <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="bento-card bento-third" data-category="specialist">
+            <div class="card-meta-row">
+              <span class="card-index">03.</span>
+              <span class="card-scope">Revenue Teams</span>
+            </div>
+            <h3>Sales &amp; Business Development</h3>
+            <p>
+              Connecting organizations with commercial professionals who open new markets, manage strategic accounts, and drive measurable revenue growth.
+            </p>
+            <button type="button" class="card-action" data-select-practice="Sales & Business Development" data-set-mode="employer">
+              Inquire about sales talent <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="bento-card bento-third" data-category="strategic">
+            <div class="card-meta-row">
+              <span class="card-index">04.</span>
+              <span class="card-scope">Rapid Scaling</span>
+            </div>
+            <h3>Bulk &amp; Volume Hiring</h3>
+            <p>
+              Structured candidate pipelines, standardized screening scorecards, and coordinated interview scheduling for multi-position team rollouts.
+            </p>
+            <button type="button" class="card-action" data-select-practice="Bulk & Volume Hiring" data-set-mode="employer">
+              Plan a volume drive <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="bento-card bento-third" data-category="strategic">
+            <div class="card-meta-row">
+              <span class="card-index">05.</span>
+              <span class="card-scope">Long-Term Retention</span>
+            </div>
+            <h3>Permanent Placement</h3>
+            <p>
+              Rigorous evaluation of technical capability, working style, and career trajectory to help employers secure dependable long-term hires.
+            </p>
+            <button type="button" class="card-action" data-select-practice="Permanent Placement" data-set-mode="employer">
+              Discuss permanent search <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="bento-card bento-wide" data-category="strategic">
+            <div class="bento-wide-copy">
+              <div class="card-meta-row">
+                <span class="card-index">06.</span>
+                <span class="card-scope">Confidential Leadership</span>
+              </div>
+              <h3>Executive Search</h3>
+              <p>
+                Discreet, research-driven search support for specialized technical leads, department heads, and senior leadership appointments.
+              </p>
+            </div>
+            <div class="bento-wide-action">
+              <button type="button" class="btn btn-secondary" data-select-practice="Executive Search" data-set-mode="employer">
+                Request Executive Brief
+              </button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="split-section section wrap">
-      <div class="split-panel employer-panel" id="employers"><div class="section-kicker">03 / FOR EMPLOYERS</div><div class="split-icon">↗</div><h2>Building a team?<br><span>Let's find your people.</span></h2><p>Share your hiring goals, role requirements and timelines. Let's explore how Dafyra Consulting can support your recruitment needs.</p><a class="button button-light" href="#contact">Discuss a hiring need <span>↗</span></a></div>
-      <div class="split-panel candidate-panel" id="candidates"><div class="section-kicker">04 / FOR CANDIDATES</div><div class="split-icon">✳</div><h2>Ready for your<br><span>next opportunity?</span></h2><p>We believe the right opportunity begins with understanding your skills, experience and aspirations.</p><a class="button button-outline" href="#contact">Connect with us <span>↗</span></a></div>
+    <section class="section pathways-section">
+      <div class="wrap pathways-grid">
+        <article class="pathway-panel pathway-employer" id="employers">
+          <p class="section-kicker">For Employers</p>
+          <h2>Building a team? <span>Let us find your people.</span></h2>
+          <p class="pathway-lede">
+            Share your hiring goals, role specifications, and target timelines. We align quickly on the brief and deliver vetted shortlists without unnecessary noise.
+          </p>
+          <ul class="pathway-list">
+            <li>Role calibration &amp; market compensation context</li>
+            <li>Structured screening focused on capability and fit</li>
+            <li>Coordinated scheduling &amp; offer stage follow-through</li>
+          </ul>
+          <a class="btn btn-light" href="#contact" data-set-mode="employer">Submit a Hiring Mandate</a>
+        </article>
+
+        <article class="pathway-panel pathway-candidate" id="candidates">
+          <p class="section-kicker">For Candidates</p>
+          <h2>Ready for your <span>next career move?</span></h2>
+          <p class="pathway-lede">
+            The right opportunity begins with a clear understanding of your strengths, domain expertise, and long-term career direction.
+          </p>
+          <ul class="pathway-list">
+            <li>Confidential profile review &amp; career alignment</li>
+            <li>Direct introductions to verified hiring teams</li>
+            <li>Transparent communication across every interview stage</li>
+          </ul>
+          <a class="btn btn-outline-dark" href="#contact" data-set-mode="candidate">Share Your Profile</a>
+        </article>
+      </div>
     </section>
 
-    <section class="approach section wrap">
-      <div class="section-kicker">05 / OUR APPROACH</div><div class="approach-grid"><h2>Clear conversations.<br><span>Considered connections.</span></h2><div class="approach-points"><div><b>01</b><span><strong>Understand</strong><small>Start with the role, the team and the business need.</small></span></div><div><b>02</b><span><strong>Identify</strong><small>Focus sourcing on relevant skills and potential.</small></span></div><div><b>03</b><span><strong>Connect</strong><small>Coordinate conversations between employers and candidates.</small></span></div></div></div>
+    <section class="section approach-section" id="approach">
+      <div class="wrap approach-grid">
+        <div class="approach-intro">
+          <p class="section-kicker">Our Approach</p>
+          <h2>Clear conversations. <span>Considered connections.</span></h2>
+          <p>
+            Every mandate follows a disciplined three-stage workflow designed to respect both hiring managers' time and candidates' aspirations.
+          </p>
+        </div>
+
+        <ol class="approach-steps">
+          <li class="approach-step">
+            <span class="step-num">01.</span>
+            <div class="step-body">
+              <h3>Understand</h3>
+              <p>Begin with the business objective, team structure, and essential capabilities required for success in the role.</p>
+            </div>
+          </li>
+          <li class="approach-step">
+            <span class="step-num">02.</span>
+            <div class="step-body">
+              <h3>Identify</h3>
+              <p>Conduct focused sourcing and structured candidate evaluation centered on verified skills and growth potential.</p>
+            </div>
+          </li>
+          <li class="approach-step">
+            <span class="step-num">03.</span>
+            <div class="step-body">
+              <h3>Connect</h3>
+              <p>Facilitate decisive conversations, timely feedback, and smooth coordination from initial introduction through offer acceptance.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section class="contact-section" id="contact"><div class="wrap contact-inner"><div class="section-kicker">06 / LET'S CONNECT</div><h2>Every great team<br>starts with a <span>conversation.</span></h2><p>Tell us what you're looking for. We'd be glad to hear from you.</p><div class="contact-note">Our direct contact details are being set up. Please check back shortly.</div></div></section>
+    <section class="section contact-section" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="section-kicker">Get in Touch</p>
+          <h2>Every great team starts with a <span>conversation.</span></h2>
+          <p class="contact-lede">
+            Whether you are scoping a critical hire, planning a multi-role expansion, or exploring your next leadership role, share a brief note and our team will respond within one business day.
+          </p>
+
+          <dl class="contact-details">
+            <div>
+              <dt>Practice Coverage</dt>
+              <dd>IT &amp; Technology · Corporate · Sales · Volume · Executive</dd>
+            </div>
+            <div>
+              <dt>Engagement Models</dt>
+              <dd>Permanent Placement · Volume Pipeline · Executive Search</dd>
+            </div>
+            <div>
+              <dt>Confidentiality</dt>
+              <dd>All employer mandates and candidate profiles are handled in strict confidence.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contact-card">
+          <div class="mode-switch" role="tablist" aria-label="Select inquiry type">
+            <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="employer">I am hiring</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="candidate">I am a candidate</button>
+          </div>
+
+          <form id="inquiry-form" novalidate>
+            <input type="hidden" name="mode" id="inquiry-mode" value="employer">
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inquiry-name">Full Name</label>
+                <input id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required>
+              </div>
+              <div class="field">
+                <label for="inquiry-email">Email Address</label>
+                <input id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inquiry-org" id="org-label">Company / Organization</label>
+                <input id="inquiry-org" name="organization" type="text" autocomplete="organization" placeholder="e.g. Northstar Systems">
+              </div>
+              <div class="field">
+                <label for="inquiry-practice">Practice Area</label>
+                <select id="inquiry-practice" name="practice">
+                  <option value="IT & Technology">IT &amp; Technology</option>
+                  <option value="Non-IT & Corporate">Non-IT &amp; Corporate</option>
+                  <option value="Sales & Business Development">Sales &amp; Business Development</option>
+                  <option value="Bulk & Volume Hiring">Bulk &amp; Volume Hiring</option>
+                  <option value="Permanent Placement">Permanent Placement</option>
+                  <option value="Executive Search">Executive Search</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inquiry-message" id="message-label">Hiring Mandate &amp; Role Details</label>
+              <textarea id="inquiry-message" name="message" rows="4" placeholder="Share the role title, key skills, headcount, or target timeline..." required></textarea>
+            </div>
+
+            <div class="form-error" id="form-error" role="alert" hidden>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 4.5v4M8 11.25v.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span id="form-error-text"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">Send Inquiry</button>
+          </form>
+
+          <div class="form-success" id="form-success" hidden>
+            <div class="success-header">
+              <span class="success-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                  <path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <p class="success-ref">Reference <span id="success-ref-id"></span></p>
+                <h3>Inquiry received</h3>
+              </div>
+            </div>
+            <p class="success-body" id="success-body">
+              Thank you for reaching out to Dafyra Consulting. Our team will review your details and follow up within one business day.
+            </p>
+            <button type="button" class="btn btn-secondary" id="reset-form-btn">Send Another Inquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer"><div class="wrap footer-main"><a class="brand footer-brand" href="#home"><img class="brand-logo" src="assets/dafyra-consulting-logo.webp" alt="Dafyra Consulting — Recruitment, Talent Acquisition and Staffing"></a><p>Talent. Opportunity. Growth.</p><a href="#home" class="back-top">Back to top ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> Dafyra Consulting. All rights reserved.</span><span>Recruitment · Talent Acquisition · Staffing</span></div></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <a class="brand footer-brand" href="#home" aria-label="Dafyra Consulting home">
+        <img class="footer-logo" src="/assets/aistudio/dafyra_consulting_logo_500x500_c23a7f52.png" alt="Dafyra Consulting — Recruitment, Talent Acquisition and Staffing" width="112" height="112">
+      </a>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#services">Capabilities</a>
+        <a href="#employers">Employers</a>
+        <a href="#candidates">Candidates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#home" class="back-top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <span>© <span id="year"></span> Dafyra Consulting. All rights reserved.</span>
+      <span>Talent · Opportunity · Growth</span>
+    </div>
+  </footer>
 </body>
 </html>
