@@ -29,6 +29,7 @@
     "@context": "https://schema.org",
     "@type": "EmploymentAgency",
     "name": "Dafyra Consulting",
+    "email": "dafyraconsulting@gmail.com",
     "description": "Recruitment, talent acquisition, and staffing consultancy specializing in IT, corporate, sales, volume, and executive hiring.",
     "logo": "./dafyra-logo.png",
     "areaServed": "IN"
@@ -605,6 +606,10 @@
 
           <dl class="contact-details">
             <div>
+              <dt>Direct Email</dt>
+              <dd><a class="contact-email-link" href="mailto:dafyraconsulting@gmail.com">dafyraconsulting@gmail.com</a></dd>
+            </div>
+            <div>
               <dt>Practice Coverage</dt>
               <dd>IT &amp; Technology · Corporate · Sales · Volume · Executive</dd>
             </div>
@@ -625,8 +630,10 @@
             <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="candidate">Submit CV / Profile</button>
           </div>
 
-          <form id="inquiry-form" novalidate>
+          <form id="inquiry-form" action="https://formsubmit.co/dafyraconsulting@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
             <input type="hidden" name="mode" id="inquiry-mode" value="employer">
+            <input type="hidden" name="_subject" id="inquiry-subject" value="New Dafyra Consulting Inquiry">
+            <input type="hidden" name="_captcha" value="false">
 
             <!-- Employer-mode specific fields -->
             <div id="employer-fields">
@@ -681,6 +688,24 @@
                 <label for="cand-linkedin">LinkedIn / Portfolio URL</label>
                 <input id="cand-linkedin" name="linkedinUrl" type="url" placeholder="https://linkedin.com/in/your-profile">
               </div>
+
+              <div class="field">
+                <label for="cand-cv">CV / Resume Attachment (PDF, DOC, DOCX · Max 5 MB)</label>
+                <div class="file-upload-box" data-upload-box="cand-cv">
+                  <input id="cand-cv" class="file-upload-input" name="attachment" type="file" accept=".pdf,.doc,.docx">
+                  <div class="file-upload-prompt">
+                    <label class="btn btn-secondary btn-sm file-upload-trigger" for="cand-cv">Choose File</label>
+                    <span class="file-upload-hint">PDF, DOC, or DOCX up to 5 MB</span>
+                  </div>
+                  <div class="file-selected-row" hidden>
+                    <span class="file-selected-name"></span>
+                    <div class="file-selected-actions">
+                      <label class="file-action-link" for="cand-cv">Change</label>
+                      <button type="button" class="file-action-link file-remove-btn" data-clear-file="cand-cv">Remove</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="field">
@@ -705,7 +730,10 @@
                 <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
                 <path d="M8 4.5v4M8 11.25v.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
               </svg>
-              <span id="form-error-text"></span>
+              <div class="form-error-body">
+                <span id="form-error-text"></span>
+                <a class="error-mailto-link" id="form-error-mailto" href="mailto:dafyraconsulting@gmail.com" hidden>Email dafyraconsulting@gmail.com directly →</a>
+              </div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">Send Hiring Mandate</button>
@@ -752,6 +780,7 @@
 
     <div class="wrap footer-bottom">
       <span>© <span id="year"></span> Dafyra Consulting. All rights reserved.</span>
+      <a class="footer-email" href="mailto:dafyraconsulting@gmail.com">dafyraconsulting@gmail.com</a>
       <span>Talent · Opportunity · Growth</span>
     </div>
   </footer>
@@ -771,9 +800,11 @@
         </button>
       </div>
 
-      <form id="apply-form" novalidate>
+      <form id="apply-form" action="https://formsubmit.co/dafyraconsulting@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
         <input type="hidden" id="apply-role-input" name="roleTitle" value="">
         <input type="hidden" id="apply-practice-input" name="practice" value="">
+        <input type="hidden" id="apply-subject" name="_subject" value="New Candidate CV Submission">
+        <input type="hidden" name="_captcha" value="false">
 
         <div class="form-row">
           <div class="field">
@@ -803,6 +834,24 @@
         </div>
 
         <div class="field">
+          <label for="apply-cv">CV / Resume Attachment (PDF, DOC, DOCX · Max 5 MB)</label>
+          <div class="file-upload-box" data-upload-box="apply-cv">
+            <input id="apply-cv" class="file-upload-input" name="attachment" type="file" accept=".pdf,.doc,.docx">
+            <div class="file-upload-prompt">
+              <label class="btn btn-secondary btn-sm file-upload-trigger" for="apply-cv">Choose File</label>
+              <span class="file-upload-hint">PDF, DOC, or DOCX up to 5 MB</span>
+            </div>
+            <div class="file-selected-row" hidden>
+              <span class="file-selected-name"></span>
+              <div class="file-selected-actions">
+                <label class="file-action-link" for="apply-cv">Change</label>
+                <button type="button" class="file-action-link file-remove-btn" data-clear-file="apply-cv">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
           <label for="apply-note">Key Highlights &amp; Notice Period</label>
           <textarea id="apply-note" name="note" rows="3" placeholder="Briefly share your relevant stack/domain experience and current notice period..." required></textarea>
         </div>
@@ -812,7 +861,10 @@
             <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
             <path d="M8 4.5v4M8 11.25v.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          <span id="apply-error-text"></span>
+          <div class="form-error-body">
+            <span id="apply-error-text"></span>
+            <a class="error-mailto-link" id="apply-error-mailto" href="mailto:dafyraconsulting@gmail.com" hidden>Email dafyraconsulting@gmail.com directly →</a>
+          </div>
         </div>
 
         <div class="modal-actions">

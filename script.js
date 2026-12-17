@@ -1,10 +1,9 @@
-// Easy form & WhatsApp configuration for static hosting (GitHub Pages) or Express
+// Configuration for FormSubmit and WhatsApp quick connect
 const FORM_CONFIG = {
-  // Set provider to "web3forms" or "formspree" and add your key/endpoint to receive submissions via email on static hosts.
-  // Leave as "auto" to post to /api/inquiries when available and fall back smoothly to instant confirmation on static hosts.
-  provider: "auto", // "auto" | "web3forms" | "formspree"
-  web3formsAccessKey: "",
-  formspreeEndpoint: "",
+  formsubmitUrl: "https://formsubmit.co/dafyraconsulting@gmail.com",
+  contactEmail: "dafyraconsulting@gmail.com",
+  maxFileSizeBytes: 5 * 1024 * 1024, // 5 MB limit
+  allowedExtensions: ["pdf", "doc", "docx"],
   whatsappNumber: "919800000000",
   whatsappPrefill: "Hello Dafyra Consulting, I would like to connect regarding recruitment."
 };
@@ -196,9 +195,87 @@ pathwayTabs.forEach((tab) => {
   });
 });
 
+// CV / Resume File Upload Validation & Preview Helpers
+function formatFileSize(bytes) {
+  if (bytes < 1024 * 1024) {
+    return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  }
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function validateCvFile(file) {
+  if (!file) return { valid: true };
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  if (!FORM_CONFIG.allowedExtensions.includes(ext)) {
+    return {
+      valid: false,
+      error: "Unsupported file format. Please upload a PDF, DOC, or DOCX resume."
+    };
+  }
+  if (file.size > FORM_CONFIG.maxFileSizeBytes) {
+    return {
+      valid: false,
+      error: "File size exceeds 5 MB. Please upload a PDF, DOC, or DOCX under 5 MB."
+    };
+  }
+  return { valid: true };
+}
+
+function resetFileUpload(inputId) {
+  const input = document.getElementById(inputId);
+  const box = document.querySelector(`[data-upload-box="${inputId}"]`);
+  if (!input || !box) return;
+  input.value = "";
+  const prompt = box.querySelector(".file-upload-prompt");
+  const selectedRow = box.querySelector(".file-selected-row");
+  const selectedName = box.querySelector(".file-selected-name");
+  if (prompt) prompt.hidden = false;
+  if (selectedRow) selectedRow.hidden = true;
+  if (selectedName) selectedName.textContent = "";
+}
+
+function bindFileUpload(inputId, onError, clearError) {
+  const input = document.getElementById(inputId);
+  const box = document.querySelector(`[data-upload-box="${inputId}"]`);
+  if (!input || !box) return;
+
+  const prompt = box.querySelector(".file-upload-prompt");
+  const selectedRow = box.querySelector(".file-selected-row");
+  const selectedName = box.querySelector(".file-selected-name");
+  const removeBtn = box.querySelector(`[data-clear-file="${inputId}"]`);
+
+  input.addEventListener("change", () => {
+    clearError();
+    const file = input.files && input.files[0];
+    if (!file) {
+      resetFileUpload(inputId);
+      return;
+    }
+
+    const check = validateCvFile(file);
+    if (!check.valid) {
+      resetFileUpload(inputId);
+      onError(check.error, false);
+      return;
+    }
+
+    if (selectedName) selectedName.textContent = `${file.name} (${formatFileSize(file.size)})`;
+    if (prompt) prompt.hidden = true;
+    if (selectedRow) selectedRow.hidden = false;
+  });
+
+  if (removeBtn) {
+    removeBtn.addEventListener("click", () => {
+      clearError();
+      resetFileUpload(inputId);
+    });
+  }
+}
+
 // Dual Inquiry Form Switching (Hire Talent / Submit CV)
 const modeButtons = document.querySelectorAll(".mode-btn");
 const modeInput = document.getElementById("inquiry-mode");
+const subjectInput = document.getElementById("inquiry-subject");
 const employerFields = document.getElementById("employer-fields");
 const candidateFields = document.getElementById("candidate-fields");
 const messageLabel = document.getElementById("message-label");
@@ -209,6 +286,10 @@ const submitBtn = document.getElementById("submit-btn");
 function setInquiryMode(mode) {
   const cleanMode = mode === "candidate" ? "candidate" : "employer";
   if (modeInput) modeInput.value = cleanMode;
+  if (subjectInput) {
+    subjectInput.value =
+      cleanMode === "candidate" ? "New Candidate CV Submission" : "New Dafyra Consulting Inquiry";
+  }
 
   modeButtons.forEach((btn) => {
     const active = btn.getAttribute("data-mode") === cleanMode;
@@ -276,61 +357,18 @@ if (sectorPrefillBtn) {
   });
 }
 
-// Unified submission helper (Web3Forms / Formspree / Express / Static fallback)
-async function submitPayload(payload) {
-  if (FORM_CONFIG.provider === "web3forms" && FORM_CONFIG.web3formsAccessKey) {
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: FORM_CONFIG.web3formsAccessKey,
-        subject: `Dafyra Consulting Inquiry — ${payload.practice}`,
-        ...payload
-      })
-    });
-    const data = await response.json();
-    if (!response.ok || !data.success) {
-      throw new Error(data.message || "Unable to submit via Web3Forms.");
-    }
-    return { referenceId: `DAF-${Math.floor(1000 + Math.random() * 9000)}` };
-  }
+// FormSubmit multipart/form-data submission (supports file attachments without /ajax/ or manual Content-Type)
+async function submitToFormSubmit(formData) {
+  const response = await fetch(FORM_CONFIG.formsubmitUrl, {
+    method: "POST",
+    body: formData
+  });
 
-  if (FORM_CONFIG.provider === "formspree" && FORM_CONFIG.formspreeEndpoint) {
-    const response = await fetch(FORM_CONFIG.formspreeEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
-    });
-    if (!response.ok) {
-      throw new Error("Unable to submit via Formspree.");
-    }
-    return { referenceId: `DAF-${Math.floor(1000 + Math.random() * 9000)}` };
-  }
-
-  // Auto mode: attempt Express backend, fall back cleanly on static hosts like GitHub Pages
-  try {
-    const response = await fetch("/api/inquiries", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    if (response.ok) {
-      return await response.json();
-    }
-
-    if (response.status === 400) {
-      const errData = await response.json();
-      throw new Error(errData.error || "Please check the required fields.");
-    }
-  } catch (error) {
-    if (error instanceof Error && error.message.startsWith("Please ")) {
-      throw error;
-    }
+  if (!response.ok) {
+    throw new Error("We could not send your submission automatically right now.");
   }
 
   return {
-    ok: true,
     referenceId: `DAF-${Math.floor(1000 + Math.random() * 9000)}`
   };
 }
@@ -339,21 +377,26 @@ async function submitPayload(payload) {
 const inquiryForm = document.getElementById("inquiry-form");
 const formError = document.getElementById("form-error");
 const formErrorText = document.getElementById("form-error-text");
+const formErrorMailto = document.getElementById("form-error-mailto");
 const formSuccess = document.getElementById("form-success");
 const successRefId = document.getElementById("success-ref-id");
 const successBody = document.getElementById("success-body");
 const resetFormBtn = document.getElementById("reset-form-btn");
 
-function showFormError(message) {
+function showFormError(message, showMailto = false) {
   if (!formError || !formErrorText) return;
   formErrorText.textContent = message;
+  if (formErrorMailto) formErrorMailto.hidden = !showMailto;
   formError.hidden = false;
 }
 
 function clearFormError() {
   if (!formError) return;
   formError.hidden = true;
+  if (formErrorMailto) formErrorMailto.hidden = true;
 }
+
+bindFileUpload("cand-cv", showFormError, clearFormError);
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -365,11 +408,13 @@ if (inquiryForm) {
     const mode = modeInput?.value === "candidate" ? "candidate" : "employer";
     const practice = practiceSelect?.value || "IT & Technology";
     const message = messageInput?.value.trim() || "";
+    const formData = new FormData();
 
-    let name = "";
-    let email = "";
-    let organization = "";
-    let extraMeta = "";
+    formData.append("_captcha", "false");
+    formData.append("inquiry_type", mode === "candidate" ? "Candidate Profile / CV" : "Employer Hiring Mandate");
+    formData.append("practice", practice);
+
+    let displayName = "";
 
     if (mode === "employer") {
       const company = document.getElementById("emp-company")?.value.trim() || "";
@@ -393,16 +438,20 @@ if (inquiryForm) {
         return;
       }
 
-      name = company;
-      email = workEmail;
-      organization = roleHeadcount ? `${company} — ${roleHeadcount}` : company;
-      extraMeta = phone ? `Phone: ${phone}` : "";
+      displayName = company;
+      formData.append("_subject", `New Dafyra Consulting Inquiry — ${company}`);
+      formData.append("company", company);
+      formData.append("role_headcount", roleHeadcount || "Not specified");
+      formData.append("email", workEmail);
+      formData.append("phone", phone || "Not provided");
     } else {
       const fullName = document.getElementById("cand-name")?.value.trim() || "";
       const currentRole = document.getElementById("cand-role")?.value.trim() || "";
       const candEmail = document.getElementById("cand-email")?.value.trim() || "";
       const exp = document.getElementById("cand-exp")?.value.trim() || "";
       const linkedin = document.getElementById("cand-linkedin")?.value.trim() || "";
+      const cvInput = document.getElementById("cand-cv");
+      const cvFile = cvInput?.files && cvInput.files[0];
 
       if (fullName.length < 2) {
         showFormError("Please enter your full name.");
@@ -420,10 +469,22 @@ if (inquiryForm) {
         return;
       }
 
-      name = fullName;
-      email = candEmail;
-      organization = [currentRole, exp].filter(Boolean).join(" · ");
-      extraMeta = linkedin ? `Profile: ${linkedin}` : "";
+      const fileCheck = validateCvFile(cvFile);
+      if (!fileCheck.valid) {
+        showFormError(fileCheck.error);
+        return;
+      }
+
+      displayName = fullName;
+      formData.append("_subject", `New Candidate CV Submission — ${fullName}`);
+      formData.append("name", fullName);
+      formData.append("email", candEmail);
+      formData.append("current_role", currentRole || "Not specified");
+      formData.append("experience", exp || "Not specified");
+      formData.append("linkedin", linkedin || "Not provided");
+      if (cvFile) {
+        formData.append("attachment", cvFile, cvFile.name);
+      }
     }
 
     if (message.length < 10) {
@@ -432,34 +493,31 @@ if (inquiryForm) {
       return;
     }
 
+    formData.append("message", message);
+
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
     }
 
     try {
-      const composedMessage = extraMeta ? `${message}\n\n${extraMeta}` : message;
-      const result = await submitPayload({
-        mode,
-        name,
-        email,
-        organization,
-        practice,
-        message: composedMessage
-      });
+      const result = await submitToFormSubmit(formData);
 
-      if (successRefId) successRefId.textContent = result.referenceId || "DAF-101";
+      if (successRefId) successRefId.textContent = result.referenceId;
       if (successBody) {
         successBody.textContent =
           mode === "candidate"
-            ? `Thank you, ${name}. Our consultants have logged your ${practice} profile and will reach out within one business day.`
-            : `Thank you, ${name}. Our ${practice} team has received your hiring mandate and will respond within one business day.`;
+            ? `Thank you, ${displayName}. Your ${practice} profile and resume have been sent to ${FORM_CONFIG.contactEmail} and our team will reach out within one business day.`
+            : `Thank you, ${displayName}. Your ${practice} hiring mandate has been sent to ${FORM_CONFIG.contactEmail} and our team will respond within one business day.`;
       }
 
       inquiryForm.hidden = true;
       if (formSuccess) formSuccess.hidden = false;
-    } catch (error) {
-      showFormError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    } catch (_error) {
+      showFormError(
+        "Unable to send automatically right now. Please email your details directly:",
+        true
+      );
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -472,6 +530,7 @@ if (inquiryForm) {
 if (resetFormBtn && inquiryForm && formSuccess) {
   resetFormBtn.addEventListener("click", () => {
     inquiryForm.reset();
+    resetFileUpload("cand-cv");
     setInquiryMode("employer");
     clearFormError();
     formSuccess.hidden = true;
@@ -486,9 +545,11 @@ const applyModalTitle = document.getElementById("apply-modal-title");
 const applyModalMeta = document.getElementById("apply-modal-meta");
 const applyRoleInput = document.getElementById("apply-role-input");
 const applyPracticeInput = document.getElementById("apply-practice-input");
+const applySubjectInput = document.getElementById("apply-subject");
 const applyForm = document.getElementById("apply-form");
 const applyError = document.getElementById("apply-error");
 const applyErrorText = document.getElementById("apply-error-text");
+const applyErrorMailto = document.getElementById("apply-error-mailto");
 const applySuccess = document.getElementById("apply-success");
 const applyRefId = document.getElementById("apply-ref-id");
 const applySuccessBody = document.getElementById("apply-success-body");
@@ -498,6 +559,21 @@ const applyCloseBtn = document.getElementById("apply-modal-close");
 const applyDoneBtn = document.getElementById("apply-done-btn");
 let lastFocusedTrigger = null;
 
+function showModalError(message, showMailto = false) {
+  if (!applyError || !applyErrorText) return;
+  applyErrorText.textContent = message;
+  if (applyErrorMailto) applyErrorMailto.hidden = !showMailto;
+  applyError.hidden = false;
+}
+
+function clearModalError() {
+  if (!applyError) return;
+  applyError.hidden = true;
+  if (applyErrorMailto) applyErrorMailto.hidden = true;
+}
+
+bindFileUpload("apply-cv", showModalError, clearModalError);
+
 function openApplyModal(roleTitle, location, practice, triggerEl) {
   if (!applyModal) return;
   lastFocusedTrigger = triggerEl || null;
@@ -506,13 +582,15 @@ function openApplyModal(roleTitle, location, practice, triggerEl) {
   if (applyModalMeta) applyModalMeta.textContent = `${practice} · ${location}`;
   if (applyRoleInput) applyRoleInput.value = roleTitle;
   if (applyPracticeInput) applyPracticeInput.value = practice;
+  if (applySubjectInput) applySubjectInput.value = `New Candidate CV Submission — ${roleTitle}`;
 
   if (applyForm) {
     applyForm.reset();
+    resetFileUpload("apply-cv");
     applyForm.hidden = false;
   }
   if (applySuccess) applySuccess.hidden = true;
-  if (applyError) applyError.hidden = true;
+  clearModalError();
 
   applyModal.hidden = false;
   document.body.style.overflow = "hidden";
@@ -556,7 +634,7 @@ if (applyModal) {
 if (applyForm) {
   applyForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (applyError) applyError.hidden = true;
+    clearModalError();
 
     const name = document.getElementById("apply-name")?.value.trim() || "";
     const email = document.getElementById("apply-email")?.value.trim() || "";
@@ -566,13 +644,8 @@ if (applyForm) {
     const note = document.getElementById("apply-note")?.value.trim() || "";
     const roleTitle = applyRoleInput?.value || "Open Mandate";
     const practice = applyPracticeInput?.value || "IT & Technology";
-
-    const showModalError = (msg) => {
-      if (applyError && applyErrorText) {
-        applyErrorText.textContent = msg;
-        applyError.hidden = false;
-      }
-    };
+    const cvInput = document.getElementById("apply-cv");
+    const cvFile = cvInput?.files && cvInput.files[0];
 
     if (name.length < 2) {
       showModalError("Please enter your full name.");
@@ -594,10 +667,32 @@ if (applyForm) {
       document.getElementById("apply-linkedin")?.focus();
       return;
     }
+
+    const fileCheck = validateCvFile(cvFile);
+    if (!fileCheck.valid) {
+      showModalError(fileCheck.error);
+      return;
+    }
+
     if (note.length < 10) {
       showModalError("Please share a brief highlight of your experience (at least 10 characters).");
       document.getElementById("apply-note")?.focus();
       return;
+    }
+
+    const formData = new FormData();
+    formData.append("_subject", `New Candidate CV Submission — ${roleTitle}`);
+    formData.append("_captcha", "false");
+    formData.append("role_applied", roleTitle);
+    formData.append("practice", practice);
+    formData.append("name", name);
+    formData.append("email", email);
+    formData.append("phone", phone);
+    formData.append("experience", experience || "Not specified");
+    formData.append("linkedin", linkedin || "Not provided");
+    formData.append("message", note);
+    if (cvFile) {
+      formData.append("attachment", cvFile, cvFile.name);
     }
 
     if (applySubmitBtn) {
@@ -606,24 +701,20 @@ if (applyForm) {
     }
 
     try {
-      const result = await submitPayload({
-        mode: "candidate",
-        name,
-        email,
-        organization: `${roleTitle} (${experience || "Candidate"})`,
-        practice,
-        message: `Role Application: ${roleTitle}\nPhone: ${phone}\nExperience: ${experience}\nLinkedIn: ${linkedin || "Not provided"}\n\n${note}`
-      });
+      const result = await submitToFormSubmit(formData);
 
-      if (applyRefId) applyRefId.textContent = result.referenceId || "DAF-201";
+      if (applyRefId) applyRefId.textContent = result.referenceId;
       if (applySuccessBody) {
-        applySuccessBody.textContent = `Thank you, ${name}. Your application for ${roleTitle} has been logged and our recruitment team will review your profile shortly.`;
+        applySuccessBody.textContent = `Thank you, ${name}. Your application for ${roleTitle} has been sent to ${FORM_CONFIG.contactEmail} and our recruitment team will review your profile shortly.`;
       }
 
       applyForm.hidden = true;
       if (applySuccess) applySuccess.hidden = false;
-    } catch (error) {
-      showModalError(error instanceof Error ? error.message : "Unable to submit application.");
+    } catch (_error) {
+      showModalError(
+        `Unable to submit automatically right now. Please email your CV for ${roleTitle} directly:`,
+        true
+      );
     } finally {
       if (applySubmitBtn) {
         applySubmitBtn.disabled = false;

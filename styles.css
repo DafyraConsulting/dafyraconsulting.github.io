@@ -1305,6 +1305,17 @@ p {
   color: #c7d4f4;
 }
 
+.contact-email-link {
+  color: var(--cyan-on-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-email-link:hover {
+  color: #ffffff;
+}
+
 .contact-card {
   position: relative;
   overflow: hidden;
@@ -1401,9 +1412,101 @@ p {
   box-shadow: 0 0 0 3px rgba(10, 82, 229, 0.14);
 }
 
-.form-error {
+.file-upload-box {
+  position: relative;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  padding: 10px 12px;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.file-upload-box:focus-within {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(10, 82, 229, 0.14);
+}
+
+.file-upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.file-upload-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.file-upload-prompt[hidden] {
+  display: none;
+}
+
+.file-upload-trigger {
+  cursor: pointer;
+}
+
+.file-upload-hint {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.file-selected-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.file-selected-row[hidden] {
+  display: none;
+}
+
+.file-selected-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-selected-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.field .file-action-link {
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cobalt);
+  cursor: pointer;
+}
+
+.field .file-action-link:hover {
+  text-decoration: underline;
+}
+
+.field .file-remove-btn {
+  color: var(--danger);
+}
+
+.form-error {
+  display: flex;
+  align-items: flex-start;
   gap: 8px;
   padding: 10px 12px;
   margin-bottom: 16px;
@@ -1413,6 +1516,28 @@ p {
   color: var(--danger);
   font-size: 13px;
   font-weight: 500;
+}
+
+.form-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.form-error-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.error-mailto-link {
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.error-mailto-link[hidden] {
+  display: none;
 }
 
 .form-error[hidden] {
@@ -1528,6 +1653,16 @@ p {
   gap: 16px;
   font-size: 13px;
   color: var(--ink-muted);
+}
+
+.footer-email {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.footer-email:hover {
+  color: var(--cobalt);
+  text-decoration: underline;
 }
 
 /* Role Application Modal */
